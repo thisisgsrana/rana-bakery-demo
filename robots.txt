@@ -26,4 +26,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://thisisgsrana.github.io/rana-bakery-demo/sitemap.xml
+Sitemap: https://ranabakery.in/sitemap.xml

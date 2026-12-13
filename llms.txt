@@ -60,9 +60,9 @@
 - Does Rana Bakery have rooms or a hotel? No. It is a bakery and cake shop only and does not rent rooms.
 
 ## Key pages
-- Home: https://thisisgsrana.github.io/rana-bakery-demo/
-- Cakes: https://thisisgsrana.github.io/rana-bakery-demo/#cakes
-- Menu: https://thisisgsrana.github.io/rana-bakery-demo/#menu
-- Delivery: https://thisisgsrana.github.io/rana-bakery-demo/#delivery
-- FAQ: https://thisisgsrana.github.io/rana-bakery-demo/#faq
-- Visit and map: https://thisisgsrana.github.io/rana-bakery-demo/#visit
+- Home: https://ranabakery.in/
+- Cakes: https://ranabakery.in/#cakes
+- Menu: https://ranabakery.in/#menu
+- Delivery: https://ranabakery.in/#delivery
+- FAQ: https://ranabakery.in/#faq
+- Visit and map: https://ranabakery.in/#visit
