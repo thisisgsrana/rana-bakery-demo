@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (Google Analytics property "Rana Bakery", stream G-TBVJPS7K8D) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-TBVJPS7K8D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // Named events for the buttons that matter: WhatsApp, call, directions, Zomato
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href'), name = null;
+    if (href.indexOf('wa.me') > -1) name = 'whatsapp_click';
+    else if (href.indexOf('tel:') === 0) name = 'call_click';
+    else if (href.indexOf('maps.google') > -1) name = 'directions_click';
+    else if (href.indexOf('zomato.com') > -1) name = 'zomato_click';
+    if (!name) return;
+    var sec = a.closest('section, header, footer, nav');
+    gtag('event', name, { link_section: (sec && (sec.id || sec.className.split(' ')[0])) || 'floating' });
+  }, true);
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy | Rana Bakery Manali</title>
+<meta name="description" content="How Rana Bakery in Bahang, Manali collects, uses and protects your details when you order from us." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ranabakery.in/privacy.html" />
+<link rel="icon" href="images/logo-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="policy.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/"><img src="images/logo-192.webp" alt="Rana Bakery logo" width="40" height="40" />Rana Bakery</a>
+    <a class="home" href="/">Back to home</a>
+  </div>
+</header>
+<main class="wrap doc">
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: 15 December 2026</p>
+<p>Rana Bakery is a family bakery in Bahang, Manali, run by Gagan Rana. This policy explains what details we collect when you visit ranabakery.in, message us or order from us, and how we use them.</p>
+
+<h2>What we collect</h2>
+<ul>
+<li>Your name, phone number and email address.</li>
+<li>Your order details: items, flavour, size, pickup date, and the name or message for the cake.</li>
+<li>Your delivery address, only if you ask for local delivery.</li>
+<li>Payment confirmation details such as amount, date and payment reference.</li>
+</ul>
+
+<h2>Payments</h2>
+<p>Online payments are processed by Razorpay or by UPI apps. We never see or store your card number, CVV, UPI PIN or bank password. We will never ask you for an OTP, PIN or card details on WhatsApp or phone.</p>
+
+<h2>How we use your details</h2>
+<ul>
+<li>To prepare your order and hand it over or deliver it.</li>
+<li>To contact you about your order, payment or refund.</li>
+<li>To answer your questions.</li>
+<li>Now and then, to tell you about our offers on WhatsApp. Tell us any time and we will stop.</li>
+</ul>
+
+<h2>Who we share it with</h2>
+<p>We do not sell or rent your details to anyone. We share them only with Razorpay to process payments, with Zomato when you order through Zomato, and with government authorities when the law requires it.</p>
+
+<h2>Website and cookies</h2>
+<p>Our website uses Google Analytics to count visits and clicks on buttons such as WhatsApp and Call. This uses cookies and does not tell us who you are. The map on our website is provided by Google Maps. You can block cookies in your browser settings.</p>
+
+<h2>How long we keep it</h2>
+<p>We keep order and payment records for as long as needed for our accounts and as required by Indian law.</p>
+
+<h2>Your choices</h2>
+<p>You can ask us to show, correct or delete your details by messaging or emailing us. We will reply within 7 days.</p>
+
+<h2>Changes</h2>
+<p>We may update this policy. The latest version will always be on this page with the date it was updated.</p>
+<h2>Contact us</h2>
+<p>Rana Bakery, Rohtang Road, Opposite GSS School, Bahang, Manali, Himachal Pradesh 175103, India<br/>
+Phone and WhatsApp: <a href="tel:+918350890419">+91 83508 90419</a><br/>
+Email: <a href="mailto:ranabakerymanali@gmail.com">ranabakerymanali@gmail.com</a><br/>
+Shop hours: open daily, 8 am to 9 pm</p>
+</main>
+<footer>
+  <div class="wrap">
+    <nav class="legal"><a href="/#about">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="refund.html">Refund and Cancellation</a><a href="shipping.html">Shipping and Delivery</a></nav>
+    <p>&copy; 2026 Rana Bakery, run by Gagan Rana &middot; Rohtang Road, Bahang, Manali, HP 175103</p>
+  </div>
+</footer>
+</body>
+</html>

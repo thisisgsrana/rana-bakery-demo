@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (Google Analytics property "Rana Bakery", stream G-TBVJPS7K8D) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-TBVJPS7K8D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // Named events for the buttons that matter: WhatsApp, call, directions, Zomato
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href'), name = null;
+    if (href.indexOf('wa.me') > -1) name = 'whatsapp_click';
+    else if (href.indexOf('tel:') === 0) name = 'call_click';
+    else if (href.indexOf('maps.google') > -1) name = 'directions_click';
+    else if (href.indexOf('zomato.com') > -1) name = 'zomato_click';
+    if (!name) return;
+    var sec = a.closest('section, header, footer, nav');
+    gtag('event', name, { link_section: (sec && (sec.id || sec.className.split(' ')[0])) || 'floating' });
+  }, true);
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shipping and Delivery Policy | Rana Bakery Manali</title>
+<meta name="description" content="How pickup and local delivery work for Rana Bakery orders in Manali. We do not ship or courier." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ranabakery.in/shipping.html" />
+<link rel="icon" href="images/logo-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="policy.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/"><img src="images/logo-192.webp" alt="Rana Bakery logo" width="40" height="40" />Rana Bakery</a>
+    <a class="home" href="/">Back to home</a>
+  </div>
+</header>
+<main class="wrap doc">
+<h1>Shipping and Delivery Policy</h1>
+<p class="updated">Last updated: 15 December 2026</p>
+<h2>We do not ship</h2>
+<p>We do not ship or courier our products anywhere. Everything is baked fresh in Bahang and collected from our shop or delivered locally by our own team.</p>
+
+<h2>Shop pickup</h2>
+<ul>
+<li>Pick up your order from our shop on Rohtang Road, Opposite GSS School, Bahang, Manali, open daily from 8 am to 9 pm.</li>
+<li>Pre-orders paid online, including Christmas and New Year cakes, are for shop pickup only. You choose the pickup date when you order, and we confirm the time on WhatsApp.</li>
+</ul>
+
+<h2>Local delivery for regular orders</h2>
+<ul>
+<li>For regular orders, our own team delivers within about 10 km of Manali, from 9 am to 8 pm.</li>
+<li>The minimum order for delivery is ₹400.</li>
+<li>Send your order and location on WhatsApp. We confirm one price and the delivery time before you pay.</li>
+<li>Delivery is not available for Christmas and New Year pre-orders.</li>
+</ul>
+
+<h2>Delays</h2>
+<p>Snow, road closures or bad weather can sometimes delay pickup or delivery. If that happens we will tell you on WhatsApp. If we cannot hand over your order, we refund you as per our <a href="refund.html">Refund and Cancellation Policy</a>.</p>
+
+<h2>Orders placed on Zomato</h2>
+<p>Orders placed on Zomato are delivered by Zomato under its own terms.</p>
+<h2>Contact us</h2>
+<p>Rana Bakery, Rohtang Road, Opposite GSS School, Bahang, Manali, Himachal Pradesh 175103, India<br/>
+Phone and WhatsApp: <a href="tel:+918350890419">+91 83508 90419</a><br/>
+Email: <a href="mailto:ranabakerymanali@gmail.com">ranabakerymanali@gmail.com</a><br/>
+Shop hours: open daily, 8 am to 9 pm</p>
+</main>
+<footer>
+  <div class="wrap">
+    <nav class="legal"><a href="/#about">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="refund.html">Refund and Cancellation</a><a href="shipping.html">Shipping and Delivery</a></nav>
+    <p>&copy; 2026 Rana Bakery, run by Gagan Rana &middot; Rohtang Road, Bahang, Manali, HP 175103</p>
+  </div>
+</footer>
+</body>
+</html>

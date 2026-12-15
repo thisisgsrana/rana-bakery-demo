@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (Google Analytics property "Rana Bakery", stream G-TBVJPS7K8D) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-TBVJPS7K8D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // Named events for the buttons that matter: WhatsApp, call, directions, Zomato
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href'), name = null;
+    if (href.indexOf('wa.me') > -1) name = 'whatsapp_click';
+    else if (href.indexOf('tel:') === 0) name = 'call_click';
+    else if (href.indexOf('maps.google') > -1) name = 'directions_click';
+    else if (href.indexOf('zomato.com') > -1) name = 'zomato_click';
+    if (!name) return;
+    var sec = a.closest('section, header, footer, nav');
+    gtag('event', name, { link_section: (sec && (sec.id || sec.className.split(' ')[0])) || 'floating' });
+  }, true);
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Terms and Conditions | Rana Bakery Manali</title>
+<meta name="description" content="Terms for ordering cakes and bakes from Rana Bakery, Bahang, Manali." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ranabakery.in/terms.html" />
+<link rel="icon" href="images/logo-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="policy.css" />
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/"><img src="images/logo-192.webp" alt="Rana Bakery logo" width="40" height="40" />Rana Bakery</a>
+    <a class="home" href="/">Back to home</a>
+  </div>
+</header>
+<main class="wrap doc">
+<h1>Terms and Conditions</h1>
+<p class="updated">Last updated: 15 December 2026</p>
+<p>These terms apply when you visit ranabakery.in or order from Rana Bakery. Rana Bakery is a family bakery on Rohtang Road, Bahang, Manali, baking since 1992, and is run by Gagan Rana. By placing an order you agree to these terms.</p>
+
+<h2>Our products</h2>
+<ul>
+<li>We bake fresh in our own kitchen in Bahang. Our cakes are eggless.</li>
+<li>Photos on our website and social pages show our real products, but every cake is handmade, so colour, decoration and size can differ slightly.</li>
+<li>Our products may contain wheat (gluten), milk, nuts and soy. Please tell us about any allergy before you order.</li>
+</ul>
+
+<h2>Prices</h2>
+<p>All prices are in Indian Rupees. Prices on this website are for orders placed directly with us. Prices on food delivery apps are higher. The final price of your order is confirmed on WhatsApp or phone before you pay.</p>
+
+<h2>Orders and payment</h2>
+<ul>
+<li>You can order on WhatsApp, by phone, at our shop, through our online payment page, or on Zomato.</li>
+<li>For pre-orders and custom cakes, your order is confirmed only after you pay the advance (usually 50% of the price). The rest is paid when you pick up the cake.</li>
+<li>Online payments are processed securely by Razorpay or by UPI.</li>
+<li>We may decline an order if we cannot make it on the date you need. If you have already paid, we refund you in full.</li>
+</ul>
+
+<h2>Pickup and delivery</h2>
+<p>Please read our <a href="shipping.html">Shipping and Delivery Policy</a>.</p>
+
+<h2>Cancellations and refunds</h2>
+<p>Please read our <a href="refund.html">Refund and Cancellation Policy</a>.</p>
+
+<h2>Responsibility</h2>
+<p>Once an order is picked up or delivered, please store it as we advise, for example cream cakes in the fridge. Our responsibility for any order is limited to the amount you paid for that order.</p>
+
+<h2>Law</h2>
+<p>These terms are governed by the laws of India. Any dispute will be handled by the courts of Kullu district, Himachal Pradesh.</p>
+
+<h2>Changes</h2>
+<p>We may update these terms. The latest version will always be on this page with the date it was updated.</p>
+<h2>Contact us</h2>
+<p>Rana Bakery, Rohtang Road, Opposite GSS School, Bahang, Manali, Himachal Pradesh 175103, India<br/>
+Phone and WhatsApp: <a href="tel:+918350890419">+91 83508 90419</a><br/>
+Email: <a href="mailto:ranabakerymanali@gmail.com">ranabakerymanali@gmail.com</a><br/>
+Shop hours: open daily, 8 am to 9 pm</p>
+</main>
+<footer>
+  <div class="wrap">
+    <nav class="legal"><a href="/#about">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="refund.html">Refund and Cancellation</a><a href="shipping.html">Shipping and Delivery</a></nav>
+    <p>&copy; 2026 Rana Bakery, run by Gagan Rana &middot; Rohtang Road, Bahang, Manali, HP 175103</p>
+  </div>
+</footer>
+</body>
+</html>
