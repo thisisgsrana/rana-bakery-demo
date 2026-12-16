@@ -660,6 +660,28 @@
   .ny-prices td.n{font-weight:700;color:var(--brown-deep)}
   .ny-prices .ny-note{margin:14px 0 0;font-size:.84rem;color:var(--ink-soft)}
   .newyear .ny-grid>*{min-width:0}
+  .ny-order{scroll-margin-top:90px}
+  .ny-order .oq{display:block;margin:20px 0 10px;font-weight:700;color:var(--brown-deep);font-size:.95rem}
+  .ny-order .oq span{font-weight:400;color:var(--ink-soft)}
+  .ny-order .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .ny-order .opt{font:inherit;font-size:.92rem;font-weight:600;color:var(--brown-deep);background:var(--cream);
+    border:1.5px solid var(--line);border-radius:14px;padding:.6em 1em;cursor:pointer;line-height:1.25;text-align:center}
+  .ny-order .opt small{display:block;font-weight:700;font-size:.9rem;color:var(--accent-deep);margin-top:2px}
+  .ny-order .opt:hover{border-color:var(--accent)}
+  .ny-order .opt[aria-pressed="true"]{background:var(--brown-deep);border-color:var(--brown-deep);color:var(--cream)}
+  .ny-order .opt[aria-pressed="true"] small{color:var(--cream)}
+  .ny-order .opt:disabled{opacity:.5;cursor:not-allowed}
+  .ny-order .o-hint{color:var(--ink-soft);font-size:.9rem}
+  .ny-order .o-in{width:100%;font:inherit;font-size:16px;color:var(--brown-deep);background:var(--cream);
+    border:1.5px solid var(--line);border-radius:12px;padding:.7em .9em;min-height:48px}
+  .ny-order .o-in:focus{outline:none;border-color:var(--accent)}
+  .ny-order .o-total{margin:20px 0 12px;font-weight:700;font-size:1.05rem;color:var(--brown-deep)}
+  .ny-order .o-pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ny-order .o-pay .btn{justify-content:center;width:100%;padding-left:.6em;padding-right:.6em}
+  .ny-order .o-pay .btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+  .ny-order .o-err{margin:10px 0 0;color:#a3261b;font-weight:600;font-size:.9rem;min-height:1px}
+  .ny-order .o-err:empty{display:none}
+  @media(max-width:420px){.ny-order .o-pay{grid-template-columns:1fr}}
   @media(max-width:820px){.newyear .ny-grid{grid-template-columns:1fr}}
   @media(max-width:480px){.ny-prices{padding:18px 12px}.ny-prices table{font-size:.86rem}
     .ny-prices th,.ny-prices td{padding:9px 4px}.ny-prices th{letter-spacing:.06em;font-size:.68rem}}
@@ -668,7 +690,7 @@
 <body>
 
 <!-- ============ ANNOUNCEMENT ============ -->
-<a class="announce" href="#newyear">New Year cakes: pre-order on WhatsApp by the morning of 30 December. <span>See prices</span></a>
+<a class="announce" href="#order">New Year cakes: order and pay online by the morning of 30 December. <span>Order now</span></a>
 
 <!-- ============ HEADER ============ -->
 <header id="top">
@@ -725,32 +747,39 @@
     <div class="reveal">
       <p class="eyebrow">New Year cakes</p>
       <h2 style="font-size:clamp(2rem,4.4vw,3.1rem);color:var(--brown-deep)">Pre-order your New Year cake</h2>
-      <p class="lede" style="margin-top:16px">Book your cake on WhatsApp and pick it up fresh from our shop in Bahang. Every cake is 100% eggless.</p>
+      <p class="lede" style="margin-top:16px">Choose your cake here, pay online and pick it up fresh from our shop in Bahang. Every cake is 100% eggless.</p>
       <span class="ny-last">Last day to pre-order: 30 December, morning</span>
       <ol>
-        <li><b>Message us on WhatsApp</b> with the flavour, size, pickup date and the name or message for the cake.</li>
-        <li><b>Pay 50% advance</b> to confirm your order.</li>
+        <li><b>Choose your flavour and size</b> in the order box.</li>
+        <li><b>Pay half now</b>, or pay the full amount. We confirm your order on WhatsApp.</li>
         <li><b>Pick up at our shop</b> on Rohtang Road, Bahang, and pay the rest.</li>
       </ol>
       <div class="ny-cta">
+        <a class="btn btn-solid ny-jump" href="#order">Order and pay online</a>
         <a class="btn btn-wa" href="https://wa.me/918350890419?text=Namaste!%20New%20Year%20cake%20pre-order%20karna%20hai" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-          Pre-order on WhatsApp
+          Order on WhatsApp
         </a>
         <a class="btn btn-ghost" href="tel:+918350890419">Call 83508 90419</a>
       </div>
     </div>
-    <div class="ny-prices reveal">
-      <h3>Shop pickup prices</h3>
-      <table>
-        <thead><tr><th>Flavour</th><th class="n">Small</th><th class="n">Medium</th><th class="n">Large</th></tr></thead>
-        <tbody>
-          <tr><td>Strawberry, Pineapple, Mix Fruit, Butterscotch</td><td class="n">&#8377;400</td><td class="n">&#8377;700</td><td class="n">&#8377;1,200</td></tr>
-          <tr><td>Chocolate</td><td class="n">&#8377;450</td><td class="n">&#8377;800</td><td class="n">&#8377;1,300</td></tr>
-          <tr><td>Truffle, Red Velvet</td><td class="n">&#8377;550</td><td class="n">&#8377;1,050</td><td class="n">On order</td></tr>
-        </tbody>
-      </table>
-      <p class="ny-note">These prices are for pickup at our shop. Prices on food delivery apps are higher.</p>
+    <div class="ny-prices ny-order" id="order">
+      <h3>Order your cake</h3>
+      <p class="oq">1. Choose a flavour</p>
+      <div class="opts" id="o-flav" role="group" aria-label="Flavour"></div>
+      <p class="oq">2. Choose a size</p>
+      <div class="opts" id="o-size" role="group" aria-label="Size"><span class="o-hint">Choose a flavour first</span></div>
+      <label class="oq" for="o-date">3. Pickup date</label>
+      <input class="o-in" type="date" id="o-date" />
+      <label class="oq" for="o-msg">Name or message on the cake <span>(optional)</span></label>
+      <input class="o-in" type="text" id="o-msg" maxlength="40" placeholder="For example: Happy Birthday Riya" autocomplete="off" />
+      <p class="o-total" id="o-total">Cake price: choose a size</p>
+      <div class="o-pay">
+        <button type="button" class="btn btn-solid" id="o-half" disabled>Pay half now</button>
+        <button type="button" class="btn btn-ghost" id="o-full" disabled>Pay full amount</button>
+      </div>
+      <p class="o-err" id="o-err" role="alert"></p>
+      <p class="ny-note">On the next page (Razorpay) add your name, phone and email and pay by UPI or card. We confirm your order on WhatsApp 83508 90419. Prices are for pickup at our shop. Prices on food delivery apps are higher.</p>
     </div>
   </div>
 </section>
@@ -1205,6 +1234,119 @@
   } else {
     reveals.forEach(function(el){ el.classList.add('in'); });
   }
+</script>
+<script>
+  // Cake order box: flavour, size, date, then pay half or full on Razorpay.
+  // The Razorpay page (rzp.io/rzp/ranabakery-cakes) fills its fields from the URL.
+  (function(){
+    var PAGE = 'https://pages.razorpay.com/ranabakery-cakes';
+    var GROUPS = {
+      fruit: {S:400, M:700, L:1200},
+      choc:  {S:450, M:800, L:1300},
+      truf:  {S:550, M:1050, L:0}
+    };
+    var FLAVOURS = [
+      ['Strawberry','fruit'],['Pineapple','fruit'],['Mix Fruit','fruit'],['Butterscotch','fruit'],
+      ['Chocolate','choc'],['Truffle','truf'],['Red Velvet','truf']
+    ];
+    var SIZES = [['S','Small'],['M','Medium'],['L','Large']];
+    var flavBox = document.getElementById('o-flav');
+    if (!flavBox) return;
+    var sizeBox = document.getElementById('o-size'), dateIn = document.getElementById('o-date'),
+        msgIn = document.getElementById('o-msg'), totalEl = document.getElementById('o-total'),
+        halfBtn = document.getElementById('o-half'), fullBtn = document.getElementById('o-full'),
+        errEl = document.getElementById('o-err');
+    var st = {flav:null, group:null, size:null, price:0};
+    var rs = function(n){ return '₹' + n.toLocaleString('en-IN'); };
+    var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+    var iso = function(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+
+    // Where the visitor came from, for "How did you hear about us?" on Razorpay
+    try {
+      var q = location.search, ref = document.referrer, src = null;
+      if (/utm_medium=(paid|cpc|ads?)/i.test(q) && /utm_source=(meta|facebook|fb|instagram|ig)/i.test(q)) src = 'Instagram or Facebook ad';
+      else if (/gclid=|utm_source=google/i.test(q) || /\/\/(www\.)?google\./i.test(ref)) src = 'Google';
+      else if (/fbclid=/i.test(q) || /instagram\.com|facebook\.com/i.test(ref)) src = 'Instagram or Facebook post';
+      if (src && !sessionStorage.getItem('rb-src')) sessionStorage.setItem('rb-src', src);
+    } catch (e) {}
+
+    var now = new Date();
+    dateIn.min = iso(now);
+    // New Year pre-orders close on the morning of 30 December (noon cutoff), open again on 1 January
+    var closed = now >= new Date(2026, 11, 30, 12, 0) && now < new Date(2027, 0, 1);
+
+    FLAVOURS.forEach(function(f){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = f[0];
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){
+        st.flav = f[0]; st.group = f[1];
+        [].forEach.call(flavBox.children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+        if (st.size && !GROUPS[st.group][st.size]) st.size = null;
+        drawSizes(); update();
+      });
+      flavBox.appendChild(b);
+    });
+
+    function drawSizes(){
+      sizeBox.innerHTML = '';
+      SIZES.forEach(function(s){
+        var p = GROUPS[st.group][s[0]];
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'opt';
+        b.innerHTML = s[1] + '<small>' + (p ? rs(p) : 'On order') + '</small>';
+        b.setAttribute('aria-pressed', String(st.size === s[0]));
+        if (!p) { b.disabled = true; b.title = 'Large size on order: message us on WhatsApp'; }
+        b.addEventListener('click', function(){ st.size = s[0]; drawSizes(); update(); });
+        sizeBox.appendChild(b);
+      });
+    }
+
+    function update(){
+      errEl.textContent = '';
+      st.price = (st.group && st.size) ? GROUPS[st.group][st.size] : 0;
+      var ok = st.price > 0;
+      halfBtn.disabled = fullBtn.disabled = !ok;
+      if (ok) {
+        totalEl.textContent = 'Cake price: ' + rs(st.price);
+        halfBtn.textContent = 'Pay half now ' + rs(st.price / 2);
+        fullBtn.textContent = 'Pay full ' + rs(st.price);
+      } else {
+        totalEl.textContent = 'Cake price: choose a size';
+        halfBtn.textContent = 'Pay half now';
+        fullBtn.textContent = 'Pay full amount';
+      }
+    }
+
+    function go(half){
+      if (closed) { errEl.textContent = 'New Year pre-orders are closed. Please message us on WhatsApp 83508 90419 or come to the shop.'; return; }
+      if (!st.price) { errEl.textContent = 'Please choose a flavour and a size.'; return; }
+      if (!dateIn.value || dateIn.value < dateIn.min) { errEl.textContent = 'Please choose your pickup date.'; dateIn.focus(); return; }
+      var parts = dateIn.value.split('-');
+      var d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+      var when = d.toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'long', year:'numeric'});
+      var size = SIZES.filter(function(s){ return s[0] === st.size; })[0][1];
+      var amount = half ? st.price / 2 : st.price;
+      var order = st.flav + ', ' + size + ', Rs ' + st.price; // amount paid shows half or full
+      // Razorpay decodes these values twice, so a bare % would break its page
+      var msg = msgIn.value.replace(/%/g, ' percent').trim();
+      var src = 'Our website';
+      try { src = sessionStorage.getItem('rb-src') || src; } catch (e) {}
+      var qs = [
+        ['your_order', order], ['amount_to_pay', amount], ['pickup_date', when],
+        ['name_or_message_on_the_cake', msg], ['how_did_you_hear_about_us?', src]
+      ].filter(function(p){ return p[1] !== ''; }).map(function(p){ return p[0] + '=' + encodeURIComponent(p[1]); }).join('&');
+      try {
+        gtag('event', 'begin_checkout', {currency:'INR', value:amount, pay_type: half ? 'half' : 'full',
+          items:[{item_name: st.flav + ' cake ' + size, price: st.price, quantity: 1}]});
+      } catch (e) {}
+      location.href = PAGE + '?' + qs;
+    }
+    halfBtn.addEventListener('click', function(){ go(true); });
+    fullBtn.addEventListener('click', function(){ go(false); });
+    dateIn.addEventListener('change', function(){ errEl.textContent = ''; });
+    update();
+  })();
 </script>
 </body>
 </html>
