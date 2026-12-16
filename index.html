@@ -1327,7 +1327,7 @@
       var when = d.toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'long', year:'numeric'});
       var size = SIZES.filter(function(s){ return s[0] === st.size; })[0][1];
       var amount = half ? st.price / 2 : st.price;
-      var order = st.flav + ', ' + size + ', Rs ' + st.price; // amount paid shows half or full
+      var order = st.flav + ', ' + size + ', Rs ' + st.price + (half ? ', balance Rs ' + (st.price / 2) : ', paid in full');
       // Razorpay decodes these values twice, so a bare % would break its page
       var msg = msgIn.value.replace(/%/g, ' percent').trim();
       var src = 'Our website';
