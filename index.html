@@ -638,6 +638,14 @@
   .ny-order .o-in{width:100%;font:inherit;font-size:16px;color:var(--brown-deep);background:var(--cream);
     border:1.5px solid var(--line);border-radius:12px;padding:.7em .9em;min-height:48px}
   .ny-order .o-in:focus{outline:none;border-color:var(--accent)}
+  .ny-order .o-when{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}
+  .ny-order select.o-in{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--brown-deep) 50%),linear-gradient(135deg,var(--brown-deep) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:2.2em}
+  .ny-order.flash{animation:oflash 1.6s ease-out 1}
+  @keyframes oflash{0%{box-shadow:0 0 0 0 rgba(201,117,44,.75)}100%{box-shadow:0 0 0 18px rgba(201,117,44,0)}}
+  .order-link.to-box{color:var(--accent-deep)}
+  .order-link.to-box:hover{color:var(--brown-deep)}
+  .btn-order svg{width:1.15em;height:1.15em}
   .ny-order .o-total{margin:20px 0 12px;font-weight:700;font-size:1.05rem;color:var(--brown-deep)}
   .ny-order .o-pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .ny-order .o-pay .btn{justify-content:center;width:100%;padding-left:.6em;padding-right:.6em}
@@ -690,15 +698,18 @@
     <p class="tagline reveal">Making Moments Sweeter</p>
     <p class="sub reveal">Cakes, brownies and hot patties, <b>baked fresh every morning</b> in Bahang, Manali. Pick up from our shop or get home delivery on Zomato.</p>
     <div class="hero-cta reveal">
+      <a class="btn btn-solid btn-order" href="#order">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 5 0"/><path d="M12 12V8"/><path d="M12 5.5a1.2 1.2 0 1 0 0-.01"/></svg>
+        Order now
+      </a>
       <a class="btn btn-wa" href="https://wa.me/918350890419?text=Namaste!%20Cake%20order%20karna%20hai" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
         Order on WhatsApp
       </a>
-      <a class="btn btn-solid" href="tel:+918350890419">
+      <a class="btn btn-ghost" href="tel:+918350890419" style="background:rgba(255,253,249,.92)">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
         Call 83508 90419
       </a>
-      <a class="btn btn-ghost" href="#cakes" style="background:rgba(255,253,249,.92)">See our cakes</a>
       <a class="btn btn-ghost" href="#menu" style="background:rgba(255,253,249,.92)">Menu</a>
     </div>
   </div>
@@ -732,8 +743,11 @@
       <div class="opts" id="o-flav" role="group" aria-label="Flavour"></div>
       <p class="oq">2. Choose a size</p>
       <div class="opts" id="o-size" role="group" aria-label="Size"><span class="o-hint">Choose a flavour first</span></div>
-      <label class="oq" for="o-date">3. Pickup date</label>
-      <input class="o-in" type="date" id="o-date" />
+      <p class="oq">3. Pickup date and time</p>
+      <div class="o-when">
+        <input class="o-in" type="date" id="o-date" aria-label="Pickup date" />
+        <select class="o-in" id="o-time" aria-label="Pickup time"><option value="">Choose a time</option></select>
+      </div>
       <label class="oq" for="o-msg">Name or message on the cake <span>(optional)</span></label>
       <input class="o-in" type="text" id="o-msg" maxlength="40" placeholder="For example: Happy Birthday Riya" autocomplete="off" />
       <p class="o-total" id="o-total">Cake price: choose a size</p>
@@ -761,7 +775,7 @@
         <div class="body">
           <h3>Black Forest</h3>
           <p>White fresh cream, a pile of dark chocolate shavings and a bright red cherry on every cream swirl.</p>
-          <a class="order-link" href="https://wa.me/918350890419?text=Namaste!%20Black%20Forest%20cake%20order%20karna%20hai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Order this cake</a>
+          <a class="order-link to-box" href="#order" data-flav="Black Forest">Order this cake <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="card reveal">
@@ -769,7 +783,7 @@
         <div class="body">
           <h3>Pineapple</h3>
           <p>Smooth white cream with a glossy pineapple glaze on top, a ring of cream rosettes and red cherries.</p>
-          <a class="order-link" href="https://wa.me/918350890419?text=Namaste!%20Pineapple%20cake%20order%20karna%20hai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Order this cake</a>
+          <a class="order-link to-box" href="#order" data-flav="Pineapple">Order this cake <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="card reveal">
@@ -777,7 +791,7 @@
         <div class="body">
           <h3>Strawberry</h3>
           <p>A glossy red strawberry layer on top, ringed with cream rosettes and a sprinkle of red crunch.</p>
-          <a class="order-link" href="https://wa.me/918350890419?text=Namaste!%20Strawberry%20cake%20order%20karna%20hai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Order this cake</a>
+          <a class="order-link to-box" href="#order" data-flav="Strawberry">Order this cake <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="card reveal">
@@ -785,7 +799,7 @@
         <div class="body">
           <h3>Butterscotch</h3>
           <p>A caramel drip, a criss cross caramel lattice on top and crunchy butterscotch bits all around the base.</p>
-          <a class="order-link" href="https://wa.me/918350890419?text=Namaste!%20Butterscotch%20cake%20order%20karna%20hai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Order this cake</a>
+          <a class="order-link to-box" href="#order" data-flav="Butterscotch">Order this cake <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="card reveal">
@@ -793,7 +807,7 @@
         <div class="body">
           <h3>Chocolate</h3>
           <p>Chocolate cream all round, a dark chocolate drip, chocolate rosettes and chocolate chips at the base.</p>
-          <a class="order-link" href="https://wa.me/918350890419?text=Namaste!%20Chocolate%20cake%20order%20karna%20hai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Order this cake</a>
+          <a class="order-link to-box" href="#order" data-flav="Chocolate">Order this cake <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="card reveal">
@@ -801,7 +815,7 @@
         <div class="body">
           <h3>Chocolate Truffle</h3>
           <p>Glossy dark chocolate all over, finished with chocolate swirls, chocolate curls and shavings around the base.</p>
-          <a class="order-link" href="https://wa.me/918350890419?text=Namaste!%20Chocolate%20Truffle%20cake%20order%20karna%20hai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.7-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.9.9-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Order this cake</a>
+          <a class="order-link to-box" href="#order" data-flav="Truffle">Order this cake <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
     </div>
@@ -1192,7 +1206,7 @@
     var sizeBox = document.getElementById('o-size'), dateIn = document.getElementById('o-date'),
         msgIn = document.getElementById('o-msg'), totalEl = document.getElementById('o-total'),
         halfBtn = document.getElementById('o-half'), fullBtn = document.getElementById('o-full'),
-        errEl = document.getElementById('o-err');
+        errEl = document.getElementById('o-err'), timeIn = document.getElementById('o-time');
     var st = {flav:null, group:null, size:null, price:0};
     var rs = function(n){ return '₹' + n.toLocaleString('en-IN'); };
     var pad = function(n){ return (n < 10 ? '0' : '') + n; };
@@ -1209,6 +1223,20 @@
 
     var now = new Date();
     dateIn.min = iso(now);
+    var tl = function(m){ var h = Math.floor(m / 60), mi = m % 60; return ((h % 12) || 12) + ':' + pad(mi) + (h < 12 ? ' am' : ' pm'); };
+    function fillTimes(){
+      var keep = timeIn.value, t = new Date(), soon = -1, html = '<option value="">Choose a time</option>', free = 0;
+      if (dateIn.value === iso(t)) soon = t.getHours() * 60 + t.getMinutes() + 180;
+      for (var m = 9 * 60; m <= 20 * 60 + 30; m += 30) {
+        var off = m < soon; if (!off) free++;
+        html += '<option value="' + m + '"' + (off ? ' disabled' : '') + '>' + tl(m) + '</option>';
+      }
+      timeIn.innerHTML = html;
+      if (keep && !timeIn.querySelector('option[value="' + keep + '"]:not([disabled])')) keep = '';
+      timeIn.value = keep;
+      if (!free) errEl.textContent = 'Same day cakes need 3 hours. Please choose tomorrow, or message us on WhatsApp.';
+    }
+    fillTimes();
     // New Year pre-orders close on the morning of 30 December (noon cutoff), open again on 1 January
     var closed = now >= new Date(2026, 11, 30, 12, 0) && now < new Date(2027, 0, 1);
 
@@ -1259,9 +1287,10 @@
       if (closed) { errEl.textContent = 'New Year pre-orders are closed. Please message us on WhatsApp 83508 90419 or come to the shop.'; return; }
       if (!st.price) { errEl.textContent = 'Please choose a flavour and a size.'; return; }
       if (!dateIn.value || dateIn.value < dateIn.min) { errEl.textContent = 'Please choose your pickup date.'; dateIn.focus(); return; }
+      if (!timeIn.value) { errEl.textContent = 'Please choose your pickup time.'; timeIn.focus(); return; }
       var parts = dateIn.value.split('-');
       var d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
-      var when = d.toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'long', year:'numeric'});
+      var when = d.toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'long', year:'numeric'}) + ', ' + tl(+timeIn.value);
       var size = SIZES.filter(function(s){ return s[0] === st.size; })[0][1];
       var amount = half ? st.price / 2 : st.price;
       var order = st.flav + ', ' + size + ', Rs ' + st.price + (half ? ', balance Rs ' + (st.price / 2) : ', paid in full');
@@ -1281,7 +1310,25 @@
     }
     halfBtn.addEventListener('click', function(){ go(true); });
     fullBtn.addEventListener('click', function(){ go(false); });
-    dateIn.addEventListener('change', function(){ errEl.textContent = ''; });
+    dateIn.addEventListener('change', function(){ errEl.textContent = ''; fillTimes(); });
+    timeIn.addEventListener('change', function(){ errEl.textContent = ''; });
+    // "Order this cake" on a cake card: pick that flavour here and bring the box into view
+    [].forEach.call(document.querySelectorAll('[data-flav]'), function(a){
+      a.addEventListener('click', function(e){
+        var f = a.getAttribute('data-flav'), btn = null;
+        [].forEach.call(flavBox.children, function(x){ if (x.textContent === f) btn = x; });
+        if (!btn) return;
+        e.preventDefault();
+        btn.click();
+        var box = document.getElementById('order');
+        box.scrollIntoView({behavior: 'smooth', block: 'start'});
+        box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+        var first = sizeBox.querySelector('button:not([disabled])');
+        if (first) setTimeout(function(){ try { first.focus({preventScroll: true}); } catch (x) {} }, 600);
+        try { history.replaceState(null, '', '#order'); } catch (x) {}
+        try { gtag('event', 'select_item', {items: [{item_name: f + ' cake'}]}); } catch (x) {}
+      });
+    });
     update();
   })();
 </script>
