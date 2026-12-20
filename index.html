@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+  // Ad links can arrive as /#order?utm_source=... ; move those tags into the query so Analytics and the order box can read them
+  (function(){ try { var h = location.hash, i = h.indexOf('?'); if (i < 0) return;
+    history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + h.slice(i + 1) + h.slice(0, i)); } catch (e) {} })();
+</script>
 <!-- Google tag (Google Analytics property "Rana Bakery", stream G-TBVJPS7K8D) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=G-TBVJPS7K8D"></script>
 <script>
