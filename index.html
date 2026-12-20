@@ -6,6 +6,19 @@
   (function(){ try { var h = location.hash, i = h.indexOf('?'); if (i < 0) return;
     history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + h.slice(i + 1) + h.slice(0, i)); } catch (e) {} })();
 </script>
+<!-- Meta Pixel (dataset "Rana Bakery website"): counts visits from our Facebook and Instagram ads and Pay clicks in the order box -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1724882212523516');
+fbq('track', 'PageView');
+</script>
 <!-- Google tag (Google Analytics property "Rana Bakery", stream G-TBVJPS7K8D) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=G-TBVJPS7K8D"></script>
 <script>
@@ -1308,7 +1321,11 @@
         gtag('event', 'begin_checkout', {currency:'INR', value:amount, pay_type: half ? 'half' : 'full',
           items:[{item_name: st.flav + ' cake ' + size, price: st.price, quantity: 1}]});
       } catch (e) {}
-      location.href = PAGE + '?' + qs;
+      try {
+        fbq('track', 'InitiateCheckout', {currency:'INR', value:amount, content_name: st.flav + ' cake ' + size, num_items: 1});
+      } catch (e) {}
+      // a short pause lets the Meta event leave before the payment page opens
+      setTimeout(function(){ location.href = PAGE + '?' + qs; }, 300);
     }
     halfBtn.addEventListener('click', function(){ go(true); });
     fullBtn.addEventListener('click', function(){ go(false); });
