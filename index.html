@@ -696,7 +696,7 @@ fbq('track', 'PageView');
 <body>
 
 <!-- ============ ANNOUNCEMENT ============ -->
-<a class="announce" href="#order">New Year cakes: order and pay online by the morning of 30 December. <span>Order now</span></a>
+<a class="announce" href="#order">New Year cakes: order and pay online, pick up fresh in Bahang. <span>Order now</span></a>
 
 <!-- ============ HEADER ============ -->
 <header id="top">
@@ -747,7 +747,7 @@ fbq('track', 'PageView');
       <p class="eyebrow">New Year cakes</p>
       <h2 style="font-size:clamp(2rem,4.4vw,3.1rem);color:var(--brown-deep)">Pre-order your New Year cake</h2>
       <p class="lede" style="margin-top:16px">Choose your cake here, pay online and pick it up fresh from our shop in Bahang. Every cake is 100% eggless.</p>
-      <span class="ny-last">Last day to pre-order: 30 December, morning</span>
+      <span class="ny-last">Order early for New Year. Same day cakes need 3 hours.</span>
       <ol>
         <li><b>Choose your flavour and size</b> in the order box.</li>
         <li><b>Pay half now</b>, or pay the full amount. We confirm your order on WhatsApp.</li>
@@ -1263,8 +1263,16 @@ fbq('track', 'PageView');
       if (!free) errEl.textContent = 'Same day cakes need 3 hours. Please choose tomorrow, or message us on WhatsApp.';
     }
     fillTimes();
-    // New Year pre-orders close on the morning of 30 December (noon cutoff), open again on 1 January
-    var closed = now >= new Date(2026, 11, 30, 12, 0) && now < new Date(2027, 0, 1);
+    // Kill switch: website orders stay open (also on 30 and 31 December) until the shop asks to stop.
+    // To close them, set this to true and push; Zomato and WhatsApp stay open.
+    var closed = false;
+    var CLOSED_MSG = 'Online cake orders are closed for now. Order on Zomato for home delivery, or message us on WhatsApp 83508 90419.';
+    if (closed) {
+      halfBtn.disabled = fullBtn.disabled = true;
+      var shut = document.createElement('p');
+      shut.className = 'o-err o-shut'; shut.setAttribute('role', 'status'); shut.textContent = CLOSED_MSG;
+      flavBox.parentNode.insertBefore(shut, flavBox.previousElementSibling);
+    }
 
     FLAVOURS.forEach(function(f){
       var b = document.createElement('button');
@@ -1297,7 +1305,7 @@ fbq('track', 'PageView');
       errEl.textContent = '';
       st.price = (st.group && st.size) ? GROUPS[st.group][st.size] : 0;
       var ok = st.price > 0;
-      halfBtn.disabled = fullBtn.disabled = !ok;
+      halfBtn.disabled = fullBtn.disabled = !ok || closed;
       if (ok) {
         totalEl.textContent = 'Cake price: ' + rs(st.price);
         halfBtn.textContent = 'Pay half now ' + rs(st.price / 2);
@@ -1310,7 +1318,7 @@ fbq('track', 'PageView');
     }
 
     function go(half){
-      if (closed) { errEl.textContent = 'New Year pre-orders are closed. Please message us on WhatsApp 83508 90419 or come to the shop.'; return; }
+      if (closed) { errEl.textContent = CLOSED_MSG; return; }
       if (!st.price) { errEl.textContent = 'Please choose a flavour and a size.'; return; }
       if (!dateIn.value || dateIn.value < dateIn.min) { errEl.textContent = 'Please choose your pickup date.'; dateIn.focus(); return; }
       if (!timeIn.value) { errEl.textContent = 'Please choose your pickup time.'; timeIn.focus(); return; }
