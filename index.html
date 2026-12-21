@@ -41,7 +41,24 @@ fbq('track', 'PageView');
     gtag('event', name, { link_section: (sec && (sec.id || sec.className.split(' ')[0])) || 'floating' });
     // Meta sees Zomato clicks too, so we know how many ad visitors chose home delivery
     if (name === 'zomato_click') { try { fbq('trackCustom', 'ZomatoClick'); } catch (x) {} }
+    // and WhatsApp and call taps, because many people order that way instead of paying online
+    if (name === 'whatsapp_click' || name === 'call_click') { try { fbq('track', 'Contact', {content_name: name}); } catch (x) {} }
   }, true);
+</script>
+<script>
+  // Links from ads end in #order: open the page right at that part, with no slow scroll from the top.
+  // Smooth scrolling is switched on only after the page has loaded.
+  (function () {
+    var root = document.documentElement, moved = false, nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function (e) { addEventListener(e, function () { moved = true; }, {once: true, passive: true}); });
+    function go() {
+      if (moved || root.classList.contains('smooth') || (nav && nav.type === 'back_forward')) return;
+      var id = location.hash.slice(1), el = /^[\w-]+$/.test(id) && document.getElementById(id);
+      if (el) el.scrollIntoView();
+    }
+    document.addEventListener('DOMContentLoaded', go);
+    addEventListener('load', function () { go(); setTimeout(function () { root.classList.add('smooth'); }, 400); });
+  })();
 </script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -346,7 +363,7 @@ fbq('track', 'PageView');
   }
 
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html.smooth{scroll-behavior:smooth}
   body{
     margin:0;
     font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
@@ -654,6 +671,15 @@ fbq('track', 'PageView');
   .ny-prices .ny-note{margin:14px 0 0;font-size:.84rem;color:var(--ink-soft)}
   .newyear .ny-grid>*{min-width:0}
   .ny-order{scroll-margin-top:90px}
+  .ny-order .o-photo{position:relative;margin:14px 0 0;border-radius:14px;overflow:hidden;background:#f3dfc6;aspect-ratio:1/1;max-height:440px;width:100%}
+  .ny-order .o-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:0;transition:opacity .35s ease}
+  .ny-order .o-photo img.on{opacity:1}
+  .ny-order .o-cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:12px 0 0;color:var(--brown-deep)}
+  .ny-order .o-cap b{font-size:1.15rem}
+  .ny-order .o-cap span{font-weight:700;color:var(--accent-deep)}
+  .ny-order .o-cap small{flex:1 1 100%;font-size:.8rem;color:var(--ink-soft)}
+  .ny-order .opt i{display:inline-block;width:.95em;height:.95em;border-radius:50%;margin-right:.45em;vertical-align:-.12em;border:1px solid rgba(60,30,15,.25)}
+  @media(prefers-reduced-motion:reduce){.ny-order .o-photo img{transition:none}}
   .ny-order .oq{display:block;margin:20px 0 10px;font-weight:700;color:var(--brown-deep);font-size:.95rem}
   .ny-order .oq span{font-weight:400;color:var(--ink-soft)}
   .ny-order .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -761,10 +787,12 @@ fbq('track', 'PageView');
     </div>
     <div class="ny-prices ny-order" id="order">
       <h3>Order your cake</h3>
+      <div class="o-photo" id="o-photo"><img class="on" src="images/order-strawberry.webp" width="840" height="840" alt="Strawberry cake" /></div>
+      <p class="o-cap" id="o-cap" aria-live="polite"><b>Strawberry</b><span>from ₹430</span><small>Photo for reference. Every cake is made by hand, so yours may look a little different.</small></p>
       <p class="oq">1. Choose a flavour</p>
       <div class="opts" id="o-flav" role="group" aria-label="Flavour"></div>
       <p class="oq">2. Choose a size</p>
-      <div class="opts" id="o-size" role="group" aria-label="Size"><span class="o-hint">Choose a flavour first</span></div>
+      <div class="opts" id="o-size" role="group" aria-label="Size"></div>
       <p class="oq">3. Pickup date and time</p>
       <div class="o-when">
         <input class="o-in" type="date" id="o-date" aria-label="Pickup date" />
@@ -1224,9 +1252,16 @@ fbq('track', 'PageView');
       rv:    {S:500, M:900, L:1500},
       truf:  {S:550, M:1000, L:0}
     };
+    // name, price group, photo (images/order-<photo>.webp), colour dot
     var FLAVOURS = [
-      ['Strawberry','fruit'],['Pineapple','fruit'],['Mix Fruit','fruit'],['Butterscotch','fruit'],
-      ['Chocolate','choc'],['Black Forest','choc'],['Truffle','truf'],['Red Velvet','rv']
+      ['Strawberry','fruit','strawberry','#f391c6'],
+      ['Pineapple','fruit','pineapple','#f7cd20'],
+      ['Mix Fruit','fruit','mix-fruit','conic-gradient(#d8322a 0 33%,#6fa52c 0 66%,#f59a23 0)'],
+      ['Butterscotch','fruit','butterscotch','#c56a1c'],
+      ['Chocolate','choc','chocolate','#9b6a4e'],
+      ['Black Forest','choc','black-forest','linear-gradient(90deg,#fff 50%,#3a211a 50%)'],
+      ['Truffle','truf','truffle','#2b1510'],
+      ['Red Velvet','rv','red-velvet','#a5161f']
     ];
     var SIZES = [['S','Small'],['M','Medium'],['L','Large']];
     var flavBox = document.getElementById('o-flav');
@@ -1276,18 +1311,51 @@ fbq('track', 'PageView');
       flavBox.parentNode.insertBefore(shut, flavBox.previousElementSibling);
     }
 
+    // One photo per flavour, stacked in the same place, so only the flavour seems to change
+    var photoBox = document.getElementById('o-photo'), capEl = document.getElementById('o-cap'), photos = {};
+    photos[FLAVOURS[0][2]] = photoBox.querySelector('img');
+    function photo(f){
+      var im = photos[f[2]];
+      if (!im) {
+        im = photos[f[2]] = new Image(840, 840);
+        im.decoding = 'async'; im.alt = f[0] + ' cake'; im.setAttribute('aria-hidden', 'true');
+        im.src = 'images/order-' + f[2] + '.webp';
+        photoBox.appendChild(im);
+      }
+      return im;
+    }
+    function showPhoto(f){
+      var im = photo(f);
+      var swap = function(){
+        if (st.flav !== f[0]) return;
+        for (var k in photos) { photos[k].classList.toggle('on', photos[k] === im); photos[k].setAttribute('aria-hidden', String(photos[k] !== im)); }
+      };
+      if (im.complete && im.naturalWidth) swap(); else im.addEventListener('load', swap, {once: true});
+      capEl.querySelector('b').textContent = f[0];
+      capEl.querySelector('span').textContent = 'from ' + rs(GROUPS[f[1]].S);
+    }
+    // Fetch the other photos once the page is ready, so changing the flavour feels instant
+    window.addEventListener('load', function(){ setTimeout(function(){ FLAVOURS.forEach(photo); }, 1200); });
+
+    function pick(f, b){
+      st.flav = f[0]; st.group = f[1];
+      [].forEach.call(flavBox.children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      if (st.size && !GROUPS[st.group][st.size]) st.size = null;
+      showPhoto(f); drawSizes(); update();
+    }
     FLAVOURS.forEach(function(f){
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'opt'; b.textContent = f[0];
+      var b = document.createElement('button'), dot = document.createElement('i');
+      b.type = 'button'; b.className = 'opt';
+      dot.style.background = f[3]; dot.setAttribute('aria-hidden', 'true');
+      b.appendChild(dot); b.appendChild(document.createTextNode(f[0]));
       b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', function(){
-        st.flav = f[0]; st.group = f[1];
-        [].forEach.call(flavBox.children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-        if (st.size && !GROUPS[st.group][st.size]) st.size = null;
-        drawSizes(); update();
+        pick(f, b);
+        try { gtag('event', 'select_item', {items: [{item_name: f[0] + ' cake'}]}); } catch (x) {}
       });
       flavBox.appendChild(b);
     });
+    pick(FLAVOURS[0], flavBox.firstChild);  // the first flavour is chosen from the start
 
     function drawSizes(){
       sizeBox.innerHTML = '';
@@ -1371,7 +1439,6 @@ fbq('track', 'PageView');
         var first = sizeBox.querySelector('button:not([disabled])');
         if (first) setTimeout(function(){ try { first.focus({preventScroll: true}); } catch (x) {} }, 600);
         try { history.replaceState(null, '', '#order'); } catch (x) {}
-        try { gtag('event', 'select_item', {items: [{item_name: f + ' cake'}]}); } catch (x) {}
       });
     });
     update();
