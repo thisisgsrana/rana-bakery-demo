@@ -1345,6 +1345,11 @@ fbq('track', 'PageView');
       try {
         fbq('track', 'InitiateCheckout', {currency:'INR', value:amount, content_name: st.flav + ' cake ' + size, num_items: 1});
       } catch (e) {}
+      // remember the cake so thanks.html (where Razorpay sends the customer after paying) can count the order once
+      try {
+        localStorage.setItem('rb-pay', JSON.stringify({id: 'rb' + Date.now(), t: Date.now(), amount: amount,
+          price: st.price, item: st.flav + ' cake, ' + size, when: when}));
+      } catch (e) {}
       // a short pause lets the Meta event leave before the payment page opens
       setTimeout(function(){ location.href = PAGE + '?' + qs; }, 300);
     }

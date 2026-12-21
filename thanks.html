@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Meta Pixel (dataset "Rana Bakery website"): page view only. The Razorpay page itself sends the Purchase event. -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1724882212523516');
+fbq('track', 'PageView');
+</script>
+<!-- Google tag (Analytics G-TBVJPS7K8D) plus Google Ads AW-747287331 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=G-TBVJPS7K8D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-747287331');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thank you | Rana Bakery Manali</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="images/logo-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="policy.css" />
+<style>
+  .doc{text-align:center}
+  .tick{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:#e7f3e4;display:grid;place-items:center}
+  .tick svg{width:34px;height:34px}
+  .cake{display:inline-block;margin:6px 0 4px;padding:8px 16px;border-radius:999px;background:var(--cream);border:1px solid var(--line);font-weight:600;color:var(--brown-deep)}
+  .cake:empty{display:none}
+  .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none}
+  .btn.wa{background:#1f8f4e;color:#fff}
+  .btn.map{background:var(--paper);color:var(--brown-deep);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/"><img src="images/logo-192.webp" alt="Rana Bakery logo" width="40" height="40" />Rana Bakery</a>
+    <a class="home" href="/">Back to home</a>
+  </div>
+</header>
+<main class="wrap doc">
+  <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1f8f4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>Thank you, your payment is done</h1>
+  <p class="cake" id="t-cake"></p>
+  <p>We have your cake order. We will confirm it on WhatsApp at 83508 90419 soon. Razorpay also sends your payment receipt by SMS and email.</p>
+  <p>Pick up your cake at Rana Bakery, Rohtang Road, opposite GSS School, Bahang, Manali.</p>
+  <div class="btns">
+    <a class="btn wa" href="https://wa.me/918350890419">Message us on WhatsApp</a>
+    <a class="btn map" href="https://maps.google.com/?cid=6274341421856241185">Get directions</a>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <nav class="legal"><a href="/#about">About Us</a><a href="contact.html">Contact Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="refund.html">Refund and Cancellation</a><a href="shipping.html">Shipping and Delivery</a></nav>
+    <p>&copy; 2026 Rana Bakery, run by Gagan Rana &middot; Rohtang Road, Bahang, Manali, HP 175103</p>
+  </div>
+</footer>
+<script>
+  // Razorpay sends the customer here after a successful payment.
+  // The order box saved the cake in localStorage just before opening Razorpay,
+  // so we count the order once (Google Analytics purchase and Google Ads conversion) and then forget it.
+  (function(){
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem('rb-pay') || 'null'); } catch (e) {}
+    if (!p || !p.price || Date.now() - p.t > 6 * 60 * 60 * 1000) return;
+    try { localStorage.removeItem('rb-pay'); } catch (e) {}
+    var el = document.getElementById('t-cake');
+    if (el && p.item) el.textContent = p.item + (p.when ? ', pickup ' + p.when : '');
+    var id = p.id;
+    try { id = new URLSearchParams(location.search).get('razorpay_payment_id') || id; } catch (e) {}
+    try {
+      gtag('event', 'purchase', {transaction_id: id, value: p.price, currency: 'INR', paid_now: p.amount,
+        items: [{item_name: p.item, price: p.price, quantity: 1}]});
+      gtag('event', 'conversion', {send_to: 'AW-747287331/GCELCLXCgtEdEKPmquQC', value: p.price, currency: 'INR', transaction_id: id});
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>
