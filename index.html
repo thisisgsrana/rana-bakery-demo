@@ -25,6 +25,8 @@ fbq('track', 'PageView');
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  // Google Ads (account 980-298-7303): counts paid cake orders from Search ads
+  gtag('config', 'AW-747287331');
   // Named events for the buttons that matter: WhatsApp, call, directions, Zomato
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
