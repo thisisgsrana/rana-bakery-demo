@@ -160,6 +160,7 @@ fbq('track', 'PageView');
           { "@type": "MenuItem", "name": "Black Forest Cake" },
           { "@type": "MenuItem", "name": "Pineapple Cake" },
           { "@type": "MenuItem", "name": "Strawberry Cake" },
+          { "@type": "MenuItem", "name": "Vanilla Cake" },
           { "@type": "MenuItem", "name": "Butterscotch Cake" },
           { "@type": "MenuItem", "name": "Chocolate Cake" },
           { "@type": "MenuItem", "name": "Chocolate Truffle Cake" },
@@ -1252,15 +1253,16 @@ fbq('track', 'PageView');
       rv:    {S:500, M:900, L:1500},
       truf:  {S:550, M:1000, L:0}
     };
-    // name, price group, photo (images/order-<photo>.webp), colour dot
+    // name, price group, photo (images/order-<photo>.webp), colour dot, extra line under the photo
     var FLAVOURS = [
       ['Strawberry','fruit','strawberry','#f391c6'],
+      ['Vanilla','fruit','vanilla','#fff6df'],
       ['Pineapple','fruit','pineapple','#f7cd20'],
       ['Mix Fruit','fruit','mix-fruit','conic-gradient(#d8322a 0 33%,#6fa52c 0 66%,#f59a23 0)'],
       ['Butterscotch','fruit','butterscotch','#c56a1c'],
       ['Chocolate','choc','chocolate','#9b6a4e'],
       ['Black Forest','choc','black-forest','linear-gradient(90deg,#fff 50%,#3a211a 50%)'],
-      ['Truffle','truf','truffle','#2b1510'],
+      ['Truffle','truf','truffle','#2b1510','Truffle is made with pure chocolate, so it is a heavier and smaller cake.'],
       ['Red Velvet','rv','red-velvet','#a5161f']
     ];
     var SIZES = [['S','Small'],['M','Medium'],['L','Large']];
@@ -1313,13 +1315,14 @@ fbq('track', 'PageView');
 
     // One photo per flavour, stacked in the same place, so only the flavour seems to change
     var photoBox = document.getElementById('o-photo'), capEl = document.getElementById('o-cap'), photos = {};
+    var NOTE = capEl.querySelector('small').textContent;
     photos[FLAVOURS[0][2]] = photoBox.querySelector('img');
     function photo(f){
       var im = photos[f[2]];
       if (!im) {
         im = photos[f[2]] = new Image(840, 840);
         im.decoding = 'async'; im.alt = f[0] + ' cake'; im.setAttribute('aria-hidden', 'true');
-        im.src = 'images/order-' + f[2] + '.webp';
+        im.src = 'images/order-' + f[2] + '.webp?v=2';
         photoBox.appendChild(im);
       }
       return im;
@@ -1333,6 +1336,7 @@ fbq('track', 'PageView');
       if (im.complete && im.naturalWidth) swap(); else im.addEventListener('load', swap, {once: true});
       capEl.querySelector('b').textContent = f[0];
       capEl.querySelector('span').textContent = 'from ' + rs(GROUPS[f[1]].S);
+      capEl.querySelector('small').textContent = (f[4] ? f[4] + ' ' : '') + NOTE;
     }
     // Fetch the other photos once the page is ready, so changing the flavour feels instant
     window.addEventListener('load', function(){ setTimeout(function(){ FLAVOURS.forEach(photo); }, 1200); });
